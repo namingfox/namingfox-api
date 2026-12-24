@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "NamingFox API",
+    "description": "Domain names for a product description: written for it, checked against the registry, scored 1 to 10 with reasons. Set the collection variable `namingfox_key` to your key (`nf_live_...`, from https://namingfox.com/account). Docs: https://namingfox.com/docs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{namingfox_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "namingfox_key",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Credits and money left",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.namingfox.com/v1/account",
+          "protocol": "https",
+          "host": [
+            "api",
+            "namingfox",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "account"
+          ]
+        },
+        "description": "Free. credits_left (1 credit = 1 name at the standard level), money_left_usd (what those credits are worth) and paid_usd_total. A wrong key answers 401 bad_key."
+      }
+    },
+    {
+      "name": "2 New search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.namingfox.com/v1/searches",
+          "protocol": "https",
+          "host": [
+            "api",
+            "namingfox",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "searches"
+          ]
+        },
+        "description": "Write your product in description. Answers 202 at once with the search id: copy it. The search runs 1 to 9 minutes. Holds 1 credit for each name asked for (rules.target) at min_score 7.0, and 2, 3, 5 or 10 at 7.5, 8.0, 8.5 or 9.0. A name under that level costs the price of its own level; the rest comes back.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"A booking app for dog walkers in small towns.\",\n  \"rules\": {\n    \"tlds\": [\n      \"com\"\n    ],\n    \"max_words\": 2,\n    \"words\": \"easy\",\n    \"min_score\": 7.0,\n    \"target\": 3\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3 Check status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.namingfox.com/v1/searches/PASTE_ID_HERE",
+          "protocol": "https",
+          "host": [
+            "api",
+            "namingfox",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "searches",
+            "PASTE_ID_HERE"
+          ]
+        },
+        "description": "Free. Put the id from step 2 in the URL in place of PASTE_ID_HERE, then send. status running = not finished: send again in a minute. done = go to step 4."
+      }
+    },
+    {
+      "name": "4 Get result",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.namingfox.com/v1/searches/PASTE_ID_HERE",
+          "protocol": "https",
+          "host": [
+            "api",
+            "namingfox",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "searches",
+            "PASTE_ID_HERE"
+          ]
+        },
+        "description": "Free. Same call as step 3: put the id in the URL in place of PASTE_ID_HERE. domains on top lists the names, highest estimated value first. The full report (score, reasons, runners-up) is below it."
+      }
+    },
+    {
+      "name": "5 Buy credits",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.namingfox.com/v1/invoices",
+          "protocol": "https",
+          "host": [
+            "api",
+            "namingfox",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "invoices"
+          ]
+        },
+        "description": "A yearly plan. pack: starter (120 credits, $190), standard (600, $450) or pro (1,800, $990). Answers invoice_url, a crypto payment page: open it and pay. Credits arrive when the payment confirms; step 1 then shows them. Nothing is charged until someone pays on that page.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pack\": \"starter\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "More",
+      "item": [
+        {
+          "name": "Yearly plans and prices (no key)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.namingfox.com/v1/packs",
+              "protocol": "https",
+              "host": [
+                "api",
+                "namingfox",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "packs"
+              ]
+            },
+            "description": "The yearly plans and their prices. Needs no key.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "List my searches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.namingfox.com/v1/searches?limit=5",
+              "protocol": "https",
+              "host": [
+                "api",
+                "namingfox",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "searches"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Free. Newest first; page with next_cursor."
+          }
+        },
+        {
+          "name": "Payment status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.namingfox.com/v1/invoices/PASTE_INVOICE_ID",
+              "protocol": "https",
+              "host": [
+                "api",
+                "namingfox",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "invoices",
+                "PASTE_INVOICE_ID"
+              ]
+            },
+            "description": "Free. Put the id from step 5 in the URL in place of PASTE_INVOICE_ID. status: waiting, confirming, paid, expired, underpaid or failed."
+          }
+        }
+      ]
+    }
+  ]
+}
