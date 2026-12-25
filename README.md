@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://namingfox.com/docs"><b>Docs</b></a> &nbsp;·&nbsp;
   <a href="docs/reference.md"><b>Reference</b></a> &nbsp;·&nbsp;
+  <a href="#mcp-server"><b>MCP</b></a> &nbsp;·&nbsp;
   <a href="examples"><b>Examples</b></a> &nbsp;·&nbsp;
   <a href="openapi.json"><b>OpenAPI</b></a> &nbsp;·&nbsp;
   <a href="postman/NamingFox_API.postman_collection.json"><b>Postman</b></a> &nbsp;·&nbsp;
@@ -81,6 +82,30 @@ Each example starts a search, waits and prints the names. They need no packages.
 
 They ask for 3 names at the standard level, so a run costs 3 credits at most.
 
+## MCP server
+
+Use the search from Claude, Cursor, VS Code, Codex or another AI app that speaks MCP. It takes the same key, credits and limits.
+
+```
+https://api.namingfox.com/v1/mcp
+```
+
+It is Streamable HTTP, with your key in the `Authorization` header. In Claude Code:
+
+```bash
+claude mcp add --transport http namingfox https://api.namingfox.com/v1/mcp \
+  --header "Authorization: Bearer $NAMINGFOX_KEY"
+```
+
+Then ask: "Find 5 domain names for a booking app for dog walkers." The setup for the other apps is in the [docs](https://namingfox.com/docs#mcp).
+
+| Tool | What it does |
+|---|---|
+| `start_name_search` | Starts a search. The only tool that uses credits. The same description and rules within 24 hours give the first search back |
+| `get_name_search` | Gives the status, then the names with their scores and reviews |
+| `list_name_searches` | Lists your searches, newest first |
+| `get_credits` | Shows the credits left |
+
 ## Set the rules
 
 All of them are optional and go in `rules`.
@@ -105,6 +130,7 @@ A name never costs more than the level you asked for. Plans start at $19 a month
 
 ## For AI agents
 
+- The [MCP server](#mcp-server) gives an agent the search as 4 tools.
 - [`openapi.json`](openapi.json) describes every call. The live copy is at https://api.namingfox.com/v1/openapi.json.
 - [`llms.txt`](https://namingfox.com/llms.txt) is the site in plain text.
 - Send an `Idempotency-Key` with each new search. A retry with the same key gets the first search back and is never charged twice.
