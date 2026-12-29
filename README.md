@@ -84,7 +84,7 @@ They ask for 3 names at the standard level, so a run costs 3 credits at most.
 
 ## MCP server
 
-Use the search from Claude, Cursor, VS Code, Codex or another AI app that speaks MCP. It takes the same key, credits and limits.
+Use the search from Claude, ChatGPT, Codex, Gemini, Grok Build (Cursor), VS Code or another AI app that speaks MCP. It takes the same key, credits and limits.
 
 ```
 https://api.namingfox.com/v1/mcp
@@ -97,7 +97,7 @@ claude mcp add --transport http namingfox https://api.namingfox.com/v1/mcp \
   --header "Authorization: Bearer $NAMINGFOX_KEY"
 ```
 
-Then ask: "Find 5 domain names for a booking app for dog walkers." The setup for the other apps is in the [docs](https://namingfox.com/docs#mcp).
+Then ask: "Find 5 domain names for a booking app for dog walkers." The steps for each app are on [namingfox.com/mcp](https://namingfox.com/mcp).
 
 | Tool | What it does |
 |---|---|
