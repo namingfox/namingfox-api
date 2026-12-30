@@ -1530,7 +1530,7 @@
                         },
                         "type": "array",
                         "title": "Domains",
-                        "description": "The delivered names only, highest estimated value first, the same order as `names`. Empty while running."
+                        "description": "The delivered names only, highest estimated value first (a search with .de: highest score first), the same order as `names`. Empty while running."
                     },
                     "id": {
                         "type": "string",
