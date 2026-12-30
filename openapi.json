@@ -962,10 +962,10 @@
                     "pack": {
                         "type": "string",
                         "title": "Pack",
+                        "description": "The plan, paid for a year, by its id: starter = Starter, standard = Builder, pro = Studio.",
                         "examples": [
                             "starter"
-                        ],
-                        "description": "The plan, paid for a year, by its id: starter = Starter, standard = Builder, pro = Studio."
+                        ]
                     }
                 },
                 "additionalProperties": false,
@@ -1170,7 +1170,19 @@
                             }
                         ],
                         "title": "Estimated Value Usd",
-                        "description": "An estimate, set a little low. null = no estimate (never one for .de, .fr, .es and .it)."
+                        "description": "An estimate, set a little low. null = no estimate (never one for .de, .fr, .es, .it and .jp)."
+                    },
+                    "premium_price_usd": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Premium Price Usd",
+                        "description": "Set when the registry sells this name as a premium name: about this much a year in USD. null = a normal price."
                     },
                     "missed_rule": {
                         "anyOf": [
@@ -1195,18 +1207,6 @@
                         ],
                         "title": "Credits",
                         "description": "Delivered names only: the credits this name cost. It is the price of the level its own score reaches, never more than the search's level. null for a runner-up and for a search from before this rule."
-                    },
-                    "premium_price_usd": {
-                        "anyOf": [
-                            {
-                                "type": "integer"
-                            },
-                            {
-                                "type": "null"
-                            }
-                        ],
-                        "description": "Set when the registry sells this name as a premium name: about this much a year in USD. null = a normal price.",
-                        "title": "Premium Price Usd"
                     }
                 },
                 "type": "object",
@@ -1343,7 +1343,7 @@
                         "maxItems": 4,
                         "minItems": 1,
                         "title": "Tlds",
-                        "description": "Endings to check, up to 4. They are always checked in this order: com, io, ai, co, app, dev, net, org, de, fr, es, it. A name is kept on the first ending in that order with no registration record.",
+                        "description": "Endings to check, up to 4. They are always checked in this order: com, io, ai, co, app, dev, net, org, de, fr, es, it, jp. A name is kept on the first ending in that order with no registration record.",
                         "default": [
                             "com"
                         ]
@@ -1531,7 +1531,7 @@
                         },
                         "type": "array",
                         "title": "Domains",
-                        "description": "The delivered names only, highest estimated value first (a search with .de, .fr, .es or .it: highest score first), the same order as `names`. Empty while running."
+                        "description": "The delivered names only, highest estimated value first (a search with .de, .fr, .es, .it or .jp: highest score first), the same order as `names`. Empty while running."
                     },
                     "id": {
                         "type": "string",

@@ -61,7 +61,7 @@ collection = {
             "status running = not finished: send again in a minute. done = go to step 4."),
         req("4 Get result", "GET", "/searches/" + PASTE,
             f"Free. Same call as step 3: put the id in the URL in place of {PASTE}. domains on top lists the names, "
-            "highest estimated value first (a search with .de, .fr, .es or .it: highest score first). The full report (score, reasons, runners-up) is below it."),
+            "highest estimated value first (a search with .de, .fr, .es, .it or .jp: highest score first). The full report (score, reasons, runners-up) is below it."),
         req("5 Buy credits", "POST", "/invoices",
             "A yearly plan. pack: starter = Starter (120 credits, $190), standard = Builder (600, $450), pro = Studio (1,800, $990). Answers invoice_url, a crypto "
             "payment page: open it and pay. Credits arrive when the payment confirms; step 1 then shows them. "
