@@ -1170,7 +1170,7 @@
                             }
                         ],
                         "title": "Estimated Value Usd",
-                        "description": "An estimate, set a little low. null = no estimate (never one for .de, .fr and .es)."
+                        "description": "An estimate, set a little low. null = no estimate (never one for .de, .fr, .es and .it)."
                     },
                     "missed_rule": {
                         "anyOf": [
@@ -1343,7 +1343,7 @@
                         "maxItems": 4,
                         "minItems": 1,
                         "title": "Tlds",
-                        "description": "Endings to check, up to 4. They are always checked in this order: com, io, ai, co, app, dev, net, org, de, fr, es. A name is kept on the first ending in that order with no registration record.",
+                        "description": "Endings to check, up to 4. They are always checked in this order: com, io, ai, co, app, dev, net, org, de, fr, es, it. A name is kept on the first ending in that order with no registration record.",
                         "default": [
                             "com"
                         ]
@@ -1531,7 +1531,7 @@
                         },
                         "type": "array",
                         "title": "Domains",
-                        "description": "The delivered names only, highest estimated value first (a search with .de, .fr or .es: highest score first), the same order as `names`. Empty while running."
+                        "description": "The delivered names only, highest estimated value first (a search with .de, .fr, .es or .it: highest score first), the same order as `names`. Empty while running."
                     },
                     "id": {
                         "type": "string",
