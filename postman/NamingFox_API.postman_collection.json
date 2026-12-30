@@ -118,7 +118,7 @@
             "PASTE_ID_HERE"
           ]
         },
-        "description": "Free. Same call as step 3: put the id in the URL in place of PASTE_ID_HERE. domains on top lists the names, highest estimated value first (a search with .de: highest score first). The full report (score, reasons, runners-up) is below it."
+        "description": "Free. Same call as step 3: put the id in the URL in place of PASTE_ID_HERE. domains on top lists the names, highest estimated value first (a search with .de, .fr or .es: highest score first). The full report (score, reasons, runners-up) is below it."
       }
     },
     {

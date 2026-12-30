@@ -42,7 +42,7 @@ A higher level is rarer, so the search looks longer. When fewer names reach it t
 
 `status` is `running`, `done` or `failed`. While it runs, `progress.good` counts the names found so far. A failed search gives its reason in `error` and uses no credits.
 
-A finished search has three lists, each with the highest estimated value first (a search with `.de` or `.fr`: highest score first):
+A finished search has three lists, each with the highest estimated value first (a search with `.de`, `.fr` or `.es`: highest score first):
 
 - `domains`: the delivered names as plain text.
 - `names`: the same names with every detail.
@@ -57,7 +57,7 @@ A finished search has three lists, each with the highest estimated value first (
 | `reasoning` | The review in 2 or 3 sentences: a strength, then the main weakness |
 | `registry` | `no record`: the registry showed no registration |
 | `other_endings` | The same name on other endings, for information |
-| `estimated_value_usd` | An estimate, set a little low. `null` if there is none, and always on `.de` and `.fr` |
+| `estimated_value_usd` | An estimate, set a little low. `null` if there is none, and always on `.de`, `.fr` and `.es` |
 | `credits` | What this name cost |
 
 ## Credits
