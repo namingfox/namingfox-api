@@ -31,7 +31,7 @@ Base URL: `https://api.namingfox.com/v1`. Send your key on every call as `Author
 |---|---|---|---|
 | `description` | string, 10 to 600 characters | required | What the website or product does, in plain words |
 | `rules.target` | integer | `10` | Names wanted. The most is 20 at `min_score` 7.0, 15 at 7.5, 10 at 8.0, 5 at 8.5 and 3 at 9.0 |
-| `rules.tlds` | 1 to 4 endings | `["com"]` | Always checked in the order `com`, `io`, `ai`, `co`, `app`, `dev`, `net`, `org`. A name is kept on the first one with no registration record |
+| `rules.tlds` | 1 to 4 endings | `["com"]` | Always checked in the order `com`, `io`, `ai`, `co`, `app`, `dev`, `net`, `org`, `de`. A name is kept on the first one with no registration record |
 | `rules.max_words` | 1 to 3 | `2` | Most words in a name, counted the way a reader sees them |
 | `rules.words` | `very_easy`, `easy`, `common`, `any` | `easy` | How common every word must be |
 | `rules.min_score` | 7.0 to 9.0 | `7.0` | The level to look for: 7.0, 7.5, 8.0, 8.5 or 9.0. Another value goes down to the level under it |
