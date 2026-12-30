@@ -2,7 +2,7 @@
     "openapi": "3.1.0",
     "info": {
         "title": "NamingFox API",
-        "description": "Domain names for a website description: names written for it, checked against the registry, scored with reasons. A search runs 2 to 9 minutes: POST it, then GET it until `status` is not `running`. 1 credit = 1 name delivered at the standard level (final score 7.0 or more); a higher level costs 2, 3, 5 or 10 credits a name. Docs: https://namingfox.com/docs",
+        "description": "Domain names for a website description: names written for it, checked against the registry, scored with reasons. A search runs 1 to 9 minutes: POST it, then GET it until `status` is not `running`. 1 credit = 1 name delivered at the standard level (final score 7.0 or more); a higher level costs 2, 3, 5 or 10 credits a name. Docs: https://namingfox.com/docs",
         "version": "1.0.0"
     },
     "servers": [
@@ -964,7 +964,8 @@
                         "title": "Pack",
                         "examples": [
                             "starter"
-                        ]
+                        ],
+                        "description": "The plan, paid for a year, by its id: starter = Starter, standard = Builder, pro = Studio."
                     }
                 },
                 "additionalProperties": false,
@@ -1169,7 +1170,7 @@
                             }
                         ],
                         "title": "Estimated Value Usd",
-                        "description": "An estimate, set a little low. null = no estimate (never one for .de)."
+                        "description": "An estimate, set a little low. null = no estimate (never one for .de and .fr)."
                     },
                     "missed_rule": {
                         "anyOf": [
@@ -1342,7 +1343,7 @@
                         "maxItems": 4,
                         "minItems": 1,
                         "title": "Tlds",
-                        "description": "Endings to check, up to 4. They are always checked in this order: com, io, ai, co, app, dev, net, org, de. A name is kept on the first ending in that order with no registration record.",
+                        "description": "Endings to check, up to 4. They are always checked in this order: com, io, ai, co, app, dev, net, org, de, fr. A name is kept on the first ending in that order with no registration record.",
                         "default": [
                             "com"
                         ]
@@ -1530,7 +1531,7 @@
                         },
                         "type": "array",
                         "title": "Domains",
-                        "description": "The delivered names only, highest estimated value first (a search with .de: highest score first), the same order as `names`. Empty while running."
+                        "description": "The delivered names only, highest estimated value first (a search with .de or .fr: highest score first), the same order as `names`. Empty while running."
                     },
                     "id": {
                         "type": "string",

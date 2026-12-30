@@ -63,7 +63,7 @@ collection = {
             f"Free. Same call as step 3: put the id in the URL in place of {PASTE}. domains on top lists the names, "
             "highest estimated value first (a search with .de: highest score first). The full report (score, reasons, runners-up) is below it."),
         req("5 Buy credits", "POST", "/invoices",
-            "A yearly plan. pack: starter (120 credits, $190), standard (600, $450) or pro (1,800, $990). Answers invoice_url, a crypto "
+            "A yearly plan. pack: starter = Starter (120 credits, $190), standard = Builder (600, $450), pro = Studio (1,800, $990). Answers invoice_url, a crypto "
             "payment page: open it and pay. Credits arrive when the payment confirms; step 1 then shows them. "
             "Nothing is charged until someone pays on that page.",
             body={"pack": "starter"}, headers=[("Content-Type", "application/json")]),
