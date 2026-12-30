@@ -113,7 +113,7 @@ All of them are optional and go in `rules`.
 | Rule | Default | What it does |
 |---|---|---|
 | `target` | `10` | How many names you want, 20 at most |
-| `tlds` | `["com"]` | Up to 4 of `com`, `io`, `ai`, `co`, `app`, `dev`, `net`, `org`, `de`, `fr` |
+| `tlds` | `["com"]` | Up to 4 of `com`, `io`, `ai`, `co`, `app`, `dev`, `net`, `org`, `de`, `fr`, `es` |
 | `max_words` | `2` | Most words in a name, 1 to 3 |
 | `words` | `easy` | How common each word must be: `very_easy`, `easy`, `common` or `any` |
 | `min_score` | `7.0` | The score to look for: `7.0`, `7.5`, `8.0`, `8.5` or `9.0` |
